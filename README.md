@@ -1,10 +1,10 @@
 # Lain
 
-[![CI](https://github.com/ryota-murakami/lain/actions/workflows/ci.yml/badge.svg)](https://github.com/ryota-murakami/lain/actions/workflows/ci.yml)
+[![CI](https://github.com/laststance/lain/actions/workflows/ci.yml/badge.svg)](https://github.com/laststance/lain/actions/workflows/ci.yml)
 
 **Lain** is an Electron desktop client for [Raindrop.io](https://raindrop.io), focused on keyboard-driven search and organization for large bookmark libraries. Development targets macOS (Apple silicon and Intel) and Linux x64.
 
-> Status: **Alpha**. The existing [v0.1.1 release](https://github.com/ryota-murakami/lain/releases/tag/v0.1.1) targets macOS 12+. This development branch uses Electron 45 and requires macOS 13+; Linux packages and the new features below are under verification. See the [current acceptance evidence](docs/goal-2026-11-09/PROGRESS.md) before treating development work as a released capability.
+> Status: **Alpha**. The [latest release](https://github.com/laststance/lain/releases/latest) requires macOS 13+ on Apple silicon. Linux packages are under verification; see the [current acceptance evidence](docs/goal-2026-11-09/PROGRESS.md).
 
 Landing page: [lain-web.vercel.app](https://lain-web.vercel.app) ([source](apps/website)).
 
@@ -119,7 +119,7 @@ Local signed release preparation remains available through `pnpm electron:releas
 
 ## Website deployment
 
-The landing page is deployed by the `lain-web` Vercel project in the `laststance` team, which is Git-connected to this repository with its Root Directory set to `apps/website`. Every pull request gets a preview deployment. See [website deployment instructions](apps/website/README.md#vercel-deployment) for the complete settings and preview verification steps.
+The landing page is deployed by the `lain` Vercel project in the `laststance` team, which is Git-connected to this repository with its Root Directory set to `apps/website`. Every pull request gets a preview deployment. See [website deployment instructions](apps/website/README.md#vercel-deployment) for the complete settings and preview verification steps.
 
 ## Security model
 

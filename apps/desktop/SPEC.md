@@ -1759,12 +1759,12 @@ iconutil --convert icns build/icons/icon.iconset
 
 ### 9.1 Overview
 
-| Property   | Value                                                                                                   |
-| ---------- | ------------------------------------------------------------------------------------------------------- |
-| Repository | [`ryota-murakami/lain`](https://github.com/ryota-murakami/lain), [`apps/website`](../website/README.md) |
-| Framework  | Next.js (App Router) + Tailwind CSS v4                                                                  |
-| Hosting    | Vercel (Laststance org)                                                                                 |
-| Domain     | [lain-web.vercel.app](https://lain-web.vercel.app) — custom domain TBD (`lain.app` or similar)          |
+| Property   | Value                                                                                           |
+| ---------- | ----------------------------------------------------------------------------------------------- |
+| Repository | [`laststance/lain`](https://github.com/laststance/lain), [`apps/website`](../website/README.md) |
+| Framework  | Next.js (App Router) + Tailwind CSS v4                                                          |
+| Hosting    | Vercel (Laststance org)                                                                         |
+| Domain     | [lain-web.vercel.app](https://lain-web.vercel.app) — custom domain TBD (`lain.app` or similar)  |
 
 ### 9.2 Page Structure
 
@@ -1789,7 +1789,7 @@ Landing Page
 │   ├── Dark mode screenshot
 │   └── Feature-specific screenshots
 ├── Requirements
-│   └── "macOS 12+ • Raindrop.io account required"
+│   └── "macOS 13+ • Raindrop.io account required"
 └── Footer
     ├── GitHub link
     ├── Laststance.io

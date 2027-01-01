@@ -10,7 +10,7 @@ import { assertTrustedRenderer } from './renderer-security'
 import { readUpdateQAFixture } from './update-qa'
 
 const UPDATE_CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000
-const RELEASES_URL = 'https://github.com/ryota-murakami/lain/releases/latest'
+const RELEASES_URL = 'https://github.com/laststance/lain/releases/latest'
 let controller: ReturnType<typeof createUpdateController> | undefined
 let timer: ReturnType<typeof setInterval> | undefined
 let registered = false

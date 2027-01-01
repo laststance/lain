@@ -688,7 +688,7 @@ const RightDetailPanel = React.memo(function RightDetailPanel(
             <Button
               variant="ghost"
               size="icon"
-              className="h-7 w-7"
+              className="h-7 w-7 [app-region:no-drag]"
               onClick={onClose}
               aria-label="Close detail panel"
             >

@@ -51,3 +51,33 @@ test.describe('Auth Bypass', () => {
     await expect(page.getByText('Trash')).toBeVisible()
   })
 })
+
+test.describe('Window frame', () => {
+  test('macOS window shows no native title bar and keeps top-edge buttons clickable', async ({
+    electronApp,
+    page,
+  }) => {
+    test.skip(process.platform !== 'darwin', 'Linux keeps its native frame')
+    // Arrange
+    await page.getByText('React Documentation').first().click()
+    const closeDetailPanel = page.getByLabel('Close detail panel')
+    await expect(closeDetailPanel).toBeVisible()
+
+    // Act
+    const { windowHeight, contentHeight } = await electronApp.evaluate(
+      ({ BrowserWindow }) => {
+        const [mainWindow] = BrowserWindow.getAllWindows()
+        return {
+          windowHeight: mainWindow?.getBounds().height,
+          contentHeight: mainWindow?.getContentBounds().height,
+        }
+      },
+    )
+    await closeDetailPanel.click()
+
+    // Assert
+    expect(windowHeight).toBe(800)
+    expect(contentHeight).toBe(800)
+    await expect(closeDetailPanel).not.toBeVisible()
+  })
+})

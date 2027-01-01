@@ -58,6 +58,10 @@ function createWindow(): void {
     width: 1200,
     height: 800,
     title: 'Lain',
+    // macOS only: on Linux a hidden title bar would also remove the window buttons.
+    titleBarStyle: process.platform === 'darwin' ? 'hidden' : 'default',
+    // Exposes the window button area to CSS as env(titlebar-area-*).
+    titleBarOverlay: process.platform === 'darwin',
     // Headless E2E: never show the window (Playwright drives it over CDP)
     show: !isHeadless,
     webPreferences: {

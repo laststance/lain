@@ -36,6 +36,8 @@ const App = React.memo(function App() {
   return (
     <Provider store={store}>
       <TooltipProvider>
+        {/* Replaces the hidden macOS title bar as the window's drag handle on every screen; 0px tall elsewhere. */}
+        <div className="pointer-events-none fixed inset-x-0 top-0 h-[env(titlebar-area-height,0px)] [app-region:drag]" />
         <AuthenticatedApp />
       </TooltipProvider>
     </Provider>

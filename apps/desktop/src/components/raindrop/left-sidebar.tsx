@@ -1095,7 +1095,7 @@ const LeftSidebar = React.memo(function LeftSidebar(props: LeftSidebarProps) {
       onDragCancel={handleDragCancel}
     >
       <Sidebar collapsible="icon" className="border-r">
-        <SidebarHeader className="px-3 py-2">
+        <SidebarHeader className="px-3 pt-[max(--spacing(2),env(titlebar-area-height,0px))] pb-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 group-data-[collapsible=icon]:hidden">
               <div className="bg-primary text-primary-foreground flex h-7 w-7 items-center justify-center rounded-lg">

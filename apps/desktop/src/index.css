@@ -129,4 +129,10 @@
   html {
     @apply font-sans;
   }
+  /* Overlays can reach the window drag region, which swallows clicks unless they opt out. */
+  [role='dialog'],
+  [role='alertdialog'],
+  [data-radix-popper-content-wrapper] {
+    app-region: no-drag;
+  }
 }

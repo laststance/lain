@@ -51,3 +51,31 @@ test.describe('Auth Bypass', () => {
     await expect(page.getByText('Trash')).toBeVisible()
   })
 })
+
+test.describe('Window frame', () => {
+  test('macOS window shows no native title bar and keeps top-edge buttons clickable', async ({
+    electronApp,
+    page,
+  }) => {
+    test.skip(process.platform !== 'darwin', 'Linux keeps its native frame')
+    // Arrange
+    await page.getByText('React Documentation').first().click()
+    const closeDetailPanel = page.getByLabel('Close detail panel')
+    await expect(closeDetailPanel).toBeVisible()
+
+    // Act
+    // Measure the difference: macOS shrinks the window itself on small displays.
+    const titleBarHeight = await electronApp.evaluate(({ BrowserWindow }) => {
+      const [mainWindow] = BrowserWindow.getAllWindows()
+      if (!mainWindow) throw new Error('Main window is missing')
+      return (
+        mainWindow.getBounds().height - mainWindow.getContentBounds().height
+      )
+    })
+    await closeDetailPanel.click()
+
+    // Assert
+    expect(titleBarHeight).toBe(0)
+    await expect(closeDetailPanel).not.toBeVisible()
+  })
+})

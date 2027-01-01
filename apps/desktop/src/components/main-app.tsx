@@ -42,13 +42,13 @@ const MainSyncStatus = React.memo(function MainSyncStatus({
     label = `Synced ${new Date(lastSynced).toLocaleTimeString()}`
   return (
     <div
-      className="text-muted-foreground flex items-center justify-end gap-2 px-4 py-1 text-xs"
+      className="text-muted-foreground flex min-h-[env(titlebar-area-height,0px)] items-center justify-end gap-2 px-4 py-1 text-xs"
       role="status"
     >
       <span>{label}</span>
       <button
         type="button"
-        className="hover:text-foreground underline"
+        className="hover:text-foreground underline [app-region:no-drag]"
         onClick={refresh}
         disabled={!online || isSyncing}
       >

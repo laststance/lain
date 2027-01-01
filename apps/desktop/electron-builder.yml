@@ -62,7 +62,7 @@ dmg:
 # Releases are created as drafts so assets can be checked before users see them.
 publish:
   provider: github
-  owner: ryota-murakami
+  owner: laststance
   repo: lain
   releaseType: draft
 

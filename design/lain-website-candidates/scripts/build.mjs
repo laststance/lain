@@ -3,8 +3,8 @@ import { fileURLToPath } from 'node:url'
 import { directions } from './directions.mjs'
 
 const output = fileURLToPath(new URL('../dist/', import.meta.url))
-const releases = 'https://github.com/ryota-murakami/lain/releases'
-const repository = 'https://github.com/ryota-murakami/lain'
+const releases = 'https://github.com/laststance/lain/releases'
+const repository = 'https://github.com/laststance/lain'
 const mark =
   '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5h7v18h12v5H8z" fill="currentColor"/><circle cx="24" cy="9" r="4" fill="currentColor"/></svg>'
 

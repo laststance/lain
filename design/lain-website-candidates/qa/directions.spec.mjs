@@ -91,16 +91,10 @@ for (const id of ids) {
       ).toBeVisible()
       await expect(
         page.getByRole('link', { name: /macOS Apple Silicon/ }),
-      ).toHaveAttribute(
-        'href',
-        'https://github.com/ryota-murakami/lain/releases',
-      )
+      ).toHaveAttribute('href', 'https://github.com/laststance/lain/releases')
       await expect(
         page.getByRole('link', { name: /Linux x64 AppImage/ }),
-      ).toHaveAttribute(
-        'href',
-        'https://github.com/ryota-murakami/lain/releases',
-      )
+      ).toHaveAttribute('href', 'https://github.com/laststance/lain/releases')
       await expect
         .poll(() =>
           page.evaluate(

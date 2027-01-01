@@ -64,20 +64,18 @@ test.describe('Window frame', () => {
     await expect(closeDetailPanel).toBeVisible()
 
     // Act
-    const { windowHeight, contentHeight } = await electronApp.evaluate(
-      ({ BrowserWindow }) => {
-        const [mainWindow] = BrowserWindow.getAllWindows()
-        return {
-          windowHeight: mainWindow?.getBounds().height,
-          contentHeight: mainWindow?.getContentBounds().height,
-        }
-      },
-    )
+    // Measure the difference: macOS shrinks the window itself on small displays.
+    const titleBarHeight = await electronApp.evaluate(({ BrowserWindow }) => {
+      const [mainWindow] = BrowserWindow.getAllWindows()
+      if (!mainWindow) throw new Error('Main window is missing')
+      return (
+        mainWindow.getBounds().height - mainWindow.getContentBounds().height
+      )
+    })
     await closeDetailPanel.click()
 
     // Assert
-    expect(windowHeight).toBe(800)
-    expect(contentHeight).toBe(800)
+    expect(titleBarHeight).toBe(0)
     await expect(closeDetailPanel).not.toBeVisible()
   })
 })
